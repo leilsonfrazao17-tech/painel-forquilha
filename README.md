@@ -12,7 +12,7 @@ Dados de dezembro de 2026, carregados da planilha "VENDAS MÊS DEZEMBRO":
 - Meta por consultor: R$ 250.000,00
 - Meta de serviços (GA): R$ 20.000,00 por consultor / R$ 100.000,00 da loja
 - Total da loja: R$ 289.782,64 (Faturamento GM R$ 74.823,70 + Delivery R$ 214.958,94)
-- Serviços: R$ 12.576,82 — 4,34%
+- Serviços: R$ 13.300,04 — 4,59% (dados CredNosso até 09/12/2026)
 
 % de Serviços = Serviços ÷ (Faturamento GM + Delivery) × 100.
 
@@ -39,6 +39,25 @@ em azul-marinho com destaque vermelho da marca, cartões de resumo da loja com
 barras de progresso da meta, ranking com destaque para o 1º lugar, cartões
 individuais por consultor e tabela completa. Responsivo para celular e computador,
 sem dependências externas (sem fontes ou scripts de fora).
+
+## Instalar como aplicativo (PWA)
+
+O painel é um aplicativo instalável, sem loja de aplicativos. O link continua
+o mesmo: https://painel-forquilha.vercel.app/
+
+**No iPhone (Safari):** abra o link no Safari, toque em Compartilhar e depois
+em **Adicionar à Tela de Início**. O ícone "Painel Forquilha" aparece na tela
+inicial e abre em tela cheia, como um aplicativo.
+
+**No Android (Chrome):** abra o link no Chrome, toque no menu (⋮) e depois em
+**Instalar aplicativo** (ou **Adicionar à tela inicial**). O ícone
+"Painel Forquilha" aparece na tela inicial e abre em tela cheia.
+
+O aplicativo funciona mesmo sem internet depois da primeira abertura, graças
+ao service worker (`sw.js`), que guarda o painel em cache e baixa a versão
+mais nova sempre que o site é atualizado. Os arquivos do aplicativo são
+`manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png` e
+`apple-touch-icon.png`.
 
 ## Deploy na Vercel
 

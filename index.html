@@ -6,6 +6,15 @@
 <title>Painel de Vendas Loja 198 Forquilha Eletro Mateus</title>
 <meta name="description" content="Painel de Vendas Loja 198 Forquilha Eletro Mateus — desempenho dos consultores em dezembro de 2026: faturamento, delivery, serviços e ranking.">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f2440">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Painel Forquilha">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
 <style>
   :root {
     --bg: #eef1f6;
@@ -775,5 +784,14 @@
   </div>
 </main>
 <footer>Desenvolvido por <strong>Leilson Frazão Silva</strong></footer>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () {
+        /* Sem service worker o painel continua funcionando normalmente. */
+      });
+    });
+  }
+</script>
 </body>
 </html>
