@@ -7,131 +7,623 @@
 <meta name="description" content="Painel de Vendas Loja 198 Forquilha Eletro Mateus — desempenho dos consultores em dezembro de 2026: faturamento, delivery, serviços e ranking.">
 <meta name="robots" content="noindex, nofollow">
 <style>
-  :root { --bg:#f4f6f8; --card:#ffffff; --text:#1f2937; --muted:#6b7280; --border:#e5e7eb;
-          --red:#dc2626; --red-bg:#fee2e2; --yellow:#a16207; --yellow-bg:#fef9c3; --green:#15803d; --green-bg:#dcfce7; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); }
-  header { background:#111827; color:#fff; padding:28px 20px; text-align:center; }
-  header h1 { margin:0 0 6px; font-size:1.6rem; }
-  header p { margin:0; opacity:.85; }
-  main { max-width:1020px; margin:0 auto; padding:20px 16px 32px; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:20px; }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
-  .card .label { font-size:.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
-  .card .value { font-size:1.5rem; font-weight:700; margin-top:4px; }
-  .card .sub { font-size:.85rem; color:var(--muted); margin-top:4px; }
-  .bar { height:10px; background:#e5e7eb; border-radius:999px; overflow:hidden; margin-top:10px; }
-  .bar > div { height:100%; background:#2563eb; width:23.18%; }
-  h2 { font-size:1.2rem; margin:24px 0 10px; }
-  table { width:100%; border-collapse:collapse; background:var(--card); border-radius:12px; overflow:hidden; }
-  th, td { padding:10px 12px; text-align:right; border-bottom:1px solid var(--border); font-size:.92rem; }
-  th:first-child, td:first-child { text-align:left; }
-  th { background:#f9fafb; font-size:.8rem; text-transform:uppercase; color:var(--muted); }
-  tr:last-child td { border-bottom:none; }
-  tr.total td { font-weight:700; background:#f9fafb; }
-  .pct { display:inline-block; padding:3px 10px; border-radius:999px; font-weight:700; }
-  .pct.red { background:var(--red-bg); color:var(--red); }
-  .pct.yellow { background:var(--yellow-bg); color:var(--yellow); }
-  .pct.green { background:var(--green-bg); color:var(--green); }
-  .legend { display:flex; flex-wrap:wrap; gap:8px 16px; margin:12px 0; font-size:.9rem; }
-  .legend span { display:inline-flex; align-items:center; gap:6px; }
-  .dot { width:12px; height:12px; border-radius:50%; display:inline-block; }
-  .dot.red { background:var(--red); } .dot.yellow { background:#eab308; } .dot.green { background:#22c55e; }
-  .ranking { list-style:none; margin:0; padding:0; }
-  .ranking li { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 16px; margin-bottom:8px; display:flex; justify-content:space-between; gap:12px; }
-  .note { background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:12px 16px; font-size:.9rem; margin-top:20px; }
-  footer { text-align:center; color:var(--muted); padding:24px 16px 32px; font-size:.9rem; }
-  @media (max-width:640px) {
-    header h1 { font-size:1.3rem; }
-    .table-wrap { overflow-x:auto; }
-    th, td { padding:8px; font-size:.85rem; }
+  :root {
+    --bg: #eef1f6;
+    --surface: #ffffff;
+    --surface-soft: #f7f9fc;
+    --ink: #16233a;
+    --ink-soft: #475569;
+    --muted: #7c8aa0;
+    --line: #e2e8f0;
+    --navy: #0f2440;
+    --navy-2: #16365e;
+    --brand: #e11d2e;
+    --brand-soft: #fdecef;
+    --gold: #c98a04;
+    --blue: #2563eb;
+    --blue-soft: #e8effe;
+    --red: #b91c1c;
+    --red-bg: #fee2e2;
+    --red-ring: #fca5a5;
+    --yellow: #92400e;
+    --yellow-bg: #fef3c7;
+    --yellow-ring: #fcd34d;
+    --green: #166534;
+    --green-bg: #dcfce7;
+    --green-ring: #86efac;
+    --radius: 18px;
+    --shadow: 0 10px 30px rgba(15, 36, 64, .08);
+    --shadow-sm: 0 2px 10px rgba(15, 36, 64, .06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Header ---------- */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 55%, #1d4e89 100%);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -90px;
+    top: -110px;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(225, 29, 46, .55) 0%, rgba(225, 29, 46, 0) 68%);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    left: -70px;
+    bottom: -150px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(37, 99, 235, .45) 0%, rgba(37, 99, 235, 0) 68%);
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 40px 20px 34px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #ffd7db;
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .22);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--brand);
+    box-shadow: 0 0 0 3px rgba(225, 29, 46, .35);
+  }
+  .hero h1 {
+    margin: 16px 0 6px;
+    font-size: clamp(1.7rem, 4.5vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -.02em;
+  }
+  .hero h1 span { color: #ff5a68; }
+  .hero p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 1.02rem;
+  }
+  .hero .month {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: .85rem;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255, 255, 255, .14);
+    border: 1px solid rgba(255, 255, 255, .2);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 20px 40px; }
+
+  /* ---------- KPI cards ---------- */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: -22px;
+    position: relative;
+    z-index: 2;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--blue);
+  }
+  .kpi.accent-red::before { background: var(--brand); }
+  .kpi.accent-gold::before { background: var(--gold); }
+  .kpi.accent-green::before { background: #16a34a; }
+  .kpi .label {
+    font-size: .75rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+  .kpi .value {
+    font-size: clamp(1.35rem, 3vw, 1.7rem);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    margin-top: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi .sub { font-size: .88rem; color: var(--ink-soft); margin-top: 4px; }
+  .kpi .sub strong { color: var(--ink); }
+  .progress {
+    height: 8px;
+    background: #e8edf3;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 12px;
+  }
+  .progress > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2563eb, #38bdf8); }
+  .progress.red > div { background: linear-gradient(90deg, #dc2626, #f87171); }
+
+  /* ---------- Sections ---------- */
+  section { margin-top: 32px; }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  h2 {
+    font-size: 1.25rem;
+    letter-spacing: -.01em;
+    margin: 0;
+  }
+  .section-head p { margin: 0; color: var(--muted); font-size: .9rem; }
+  .rule {
+    font-size: .9rem;
+    color: var(--ink-soft);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin: 0 0 14px;
+  }
+  .rule code {
+    font-family: inherit;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--surface-soft);
+    padding: 1px 6px;
+    border-radius: 6px;
+  }
+
+  /* ---------- Ranking ---------- */
+  .ranking { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .ranking li {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .rank {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 1.05rem;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+  }
+  .ranking li:first-child .rank { background: #fef3c7; border-color: #fde68a; color: #92400e; }
+  .ranking li:nth-child(2) .rank { background: #f1f5f9; border-color: #e2e8f0; color: #334155; }
+  .ranking li:nth-child(3) .rank { background: #ffedd5; border-color: #fed7aa; color: #9a3412; }
+  .rank-name { flex: 1 1 auto; min-width: 0; font-weight: 650; }
+  .rank-name small { display: block; font-weight: 500; color: var(--muted); font-size: .85rem; }
+  .rank-value { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rank-bar { flex: 0 0 140px; height: 8px; background: #e8edf3; border-radius: 999px; overflow: hidden; }
+  .rank-bar > div { height: 100%; background: linear-gradient(90deg, var(--navy-2), #38bdf8); border-radius: 999px; }
+  .ranking li:first-child .rank-bar > div { background: linear-gradient(90deg, #b45309, #fbbf24); }
+
+  /* ---------- Consultant cards ---------- */
+  .consultants {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .consultant {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .consultant-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .consultant h3 { margin: 0; font-size: 1.05rem; letter-spacing: -.01em; }
+  .consultant .role { font-size: .85rem; color: var(--muted); margin-top: 2px; }
+  .consultant .total { font-size: 1.45rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .consultant .total small { display: block; font-size: .78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .mini-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  .mini-stats div { font-size: .85rem; }
+  .mini-stats .l { display: block; font-size: .72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .mini-stats .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .meta-line { font-size: .85rem; color: var(--ink-soft); display: flex; justify-content: space-between; gap: 8px; }
+  .meta-line strong { color: var(--ink); }
+
+  /* ---------- Pills / legend ---------- */
+  .pct {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: .9rem;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .pct::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .pct.red { background: var(--red-bg); color: var(--red); box-shadow: inset 0 0 0 1px var(--red-ring); }
+  .pct.yellow { background: var(--yellow-bg); color: var(--yellow); box-shadow: inset 0 0 0 1px var(--yellow-ring); }
+  .pct.green { background: var(--green-bg); color: var(--green); box-shadow: inset 0 0 0 1px var(--green-ring); }
+  .pct.neutral { background: var(--surface-soft); color: var(--ink-soft); box-shadow: inset 0 0 0 1px var(--line); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .88rem;
+    font-weight: 600;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 12px;
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .dot.red { background: #dc2626; } .dot.yellow { background: #eab308; } .dot.green { background: #22c55e; }
+
+  /* ---------- Table ---------- */
+  .table-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; min-width: 860px; border-collapse: collapse; }
+  th, td {
+    padding: 12px 14px;
+    text-align: right;
+    border-bottom: 1px solid var(--line);
+    font-size: .92rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  th:first-child, td:first-child { text-align: left; white-space: normal; min-width: 190px; }
+  th {
+    background: var(--navy);
+    color: #e2e8f0;
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  tbody tr:hover td { background: #f8fafc; }
+  tbody tr:last-child td { border-bottom: none; }
+  tr.total td { font-weight: 800; background: var(--surface-soft); }
+  tr.total:hover td { background: #eef2f7; }
+  td .neg { color: var(--red); font-weight: 650; }
+
+  /* ---------- Note / footer ---------- */
+  .note {
+    background: var(--blue-soft);
+    border: 1px solid #bfdbfe;
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: .92rem;
+    color: #1e3a5f;
+    margin-top: 28px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .note::before { content: "🔒"; font-size: 1rem; line-height: 1.4; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 28px 16px 36px;
+    font-size: .9rem;
+    border-top: 1px solid var(--line);
+    margin-top: 8px;
+  }
+  footer strong { color: var(--ink-soft); }
+
+  @media (max-width: 900px) {
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rank-bar { display: none; }
+  }
+  @media (max-width: 640px) {
+    .hero-inner { padding: 32px 18px 28px; }
+    main { padding: 20px 14px 32px; }
+    .kpis { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: -18px; }
+    .kpi { padding: 14px; }
+    .kpi .value { font-size: 1.2rem; }
+    .ranking li { flex-wrap: wrap; }
+    .rank-value { margin-left: auto; }
+    th, td { padding: 10px 10px; font-size: .86rem; }
+  }
+  @media (max-width: 420px) {
+    .kpis { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
-<header>
-  <h1>Painel de Vendas — Loja 198 Forquilha</h1>
-  <p>Eletro Mateus &bull; Dezembro de 2026</p>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Eletro Mateus</span>
+    <h1>Painel de Vendas <span>— Loja 198 Forquilha</span></h1>
+    <p>Desempenho dos consultores, faturamento, delivery e serviços em um só lugar.</p>
+    <span class="month">Dezembro de 2026</span>
+  </div>
 </header>
+
 <main>
-  <section class="cards">
-    <div class="card">
+  <section class="kpis" aria-label="Resumo da loja">
+    <div class="kpi accent-red">
       <div class="label">Total da loja</div>
       <div class="value">R$ 289.782,64</div>
-      <div class="sub">Meta: R$ 1.250.000,00 — 23,18% atingido</div>
-      <div class="bar"><div></div></div>
+      <div class="sub">Meta: <strong>R$ 1.250.000,00</strong> — 23,18% atingido</div>
+      <div class="progress"><div style="width: 23.18%"></div></div>
     </div>
-    <div class="card">
+    <div class="kpi">
       <div class="label">Faturamento GM</div>
       <div class="value">R$ 74.823,70</div>
-      <div class="sub">Delivery: R$ 214.958,94</div>
+      <div class="sub">Delivery: <strong>R$ 214.958,94</strong></div>
     </div>
-    <div class="card">
+    <div class="kpi accent-gold">
       <div class="label">Serviços (GA)</div>
       <div class="value">R$ 12.576,82</div>
-      <div class="sub">Meta GA: R$ 100.000,00 — 12,58%</div>
+      <div class="sub">Meta GA: <strong>R$ 100.000,00</strong> — 12,58%</div>
+      <div class="progress red"><div style="width: 12.58%"></div></div>
     </div>
-    <div class="card">
+    <div class="kpi accent-green">
       <div class="label">% de Serviços</div>
       <div class="value">4,34%</div>
       <div class="sub">Serviços ÷ (Faturamento GM + Delivery)</div>
     </div>
   </section>
 
-  <h2>Ranking do mês — por total vendido</h2>
-  <ol class="ranking">
-    <li><span>1º — Robegilson Araujo dos Santos</span><strong>R$ 81.393,91</strong></li>
-    <li><span>2º — Mayra Fernanda Oliveira Caetano</span><strong>R$ 63.003,45</strong></li>
-    <li><span>3º — Laiane Dutra da Silva</span><strong>R$ 56.087,93</strong></li>
-    <li><span>4º — Jaime da Cruz Braga Costa</span><strong>R$ 49.284,85</strong></li>
-    <li><span>5º — Elisiane Rabelo dos Santos</span><strong>R$ 38.749,50</strong></li>
-  </ol>
+  <section aria-label="Ranking do mês">
+    <div class="section-head">
+      <h2>Ranking do mês — por total vendido</h2>
+      <p>5 consultores</p>
+    </div>
+    <ol class="ranking">
+      <li>
+        <span class="rank">1º</span>
+        <span class="rank-name">Robegilson Araujo dos Santos<small>Meta: R$ 250.000,00</small></span>
+        <span class="rank-bar" aria-hidden="true"><div style="width: 100%"></div></span>
+        <span class="rank-value">R$ 81.393,91</span>
+      </li>
+      <li>
+        <span class="rank">2º</span>
+        <span class="rank-name">Mayra Fernanda Oliveira Caetano<small>Meta: R$ 250.000,00</small></span>
+        <span class="rank-bar" aria-hidden="true"><div style="width: 77%"></div></span>
+        <span class="rank-value">R$ 63.003,45</span>
+      </li>
+      <li>
+        <span class="rank">3º</span>
+        <span class="rank-name">Laiane Dutra da Silva<small>Meta: R$ 250.000,00</small></span>
+        <span class="rank-bar" aria-hidden="true"><div style="width: 69%"></div></span>
+        <span class="rank-value">R$ 56.087,93</span>
+      </li>
+      <li>
+        <span class="rank">4º</span>
+        <span class="rank-name">Jaime da Cruz Braga Costa<small>Meta: R$ 250.000,00</small></span>
+        <span class="rank-bar" aria-hidden="true"><div style="width: 61%"></div></span>
+        <span class="rank-value">R$ 49.284,85</span>
+      </li>
+      <li>
+        <span class="rank">5º</span>
+        <span class="rank-name">Elisiane Rabelo dos Santos<small>Meta: R$ 250.000,00</small></span>
+        <span class="rank-bar" aria-hidden="true"><div style="width: 48%"></div></span>
+        <span class="rank-value">R$ 38.749,50</span>
+      </li>
+    </ol>
+  </section>
 
-  <h2>Vendas de dezembro por consultor</h2>
-  <p>% de Serviços = Serviços ÷ (Faturamento GM + Delivery) × 100</p>
-  <div class="legend">
-    <span><i class="dot red"></i> Abaixo de 6% — vermelho</span>
-    <span><i class="dot yellow"></i> Acima de 6% até 7% — amarelo</span>
-    <span><i class="dot green"></i> Acima de 7% — verde</span>
-  </div>
-  <div class="table-wrap">
-  <table>
-    <thead>
-      <tr>
-        <th>Consultor</th><th>Meta</th><th>Faturamento GM</th><th>Delivery</th><th>Total</th><th>Serviços</th><th>Meta GA</th><th>Desvio GA</th><th>% Serviços</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Laiane Dutra da Silva</td><td>R$ 250.000,00</td><td>R$ 19.188,20</td><td>R$ 36.899,73</td><td>R$ 56.087,93</td><td>R$ 3.123,20</td><td>R$ 20.000,00</td><td>-R$ 16.876,80</td><td><span class="pct red">5,57%</span></td>
-      </tr>
-      <tr>
-        <td>Robegilson Araujo dos Santos</td><td>R$ 250.000,00</td><td>R$ 19.368,00</td><td>R$ 62.025,91</td><td>R$ 81.393,91</td><td>R$ 2.108,88</td><td>R$ 20.000,00</td><td>-R$ 17.891,12</td><td><span class="pct red">2,59%</span></td>
-      </tr>
-      <tr>
-        <td>Jaime da Cruz Braga Costa</td><td>R$ 250.000,00</td><td>R$ 17.609,50</td><td>R$ 31.675,35</td><td>R$ 49.284,85</td><td>R$ 3.813,71</td><td>R$ 20.000,00</td><td>-R$ 16.186,29</td><td><span class="pct green">7,74%</span></td>
-      </tr>
-      <tr>
-        <td>Elisiane Rabelo dos Santos</td><td>R$ 250.000,00</td><td>R$ 10.645,00</td><td>R$ 28.104,50</td><td>R$ 38.749,50</td><td>R$ 2.003,90</td><td>R$ 20.000,00</td><td>-R$ 17.996,10</td><td><span class="pct red">5,17%</span></td>
-      </tr>
-      <tr>
-        <td>Mayra Fernanda Oliveira Caetano</td><td>R$ 250.000,00</td><td>R$ 6.750,00</td><td>R$ 56.253,45</td><td>R$ 63.003,45</td><td>R$ 1.527,13</td><td>R$ 20.000,00</td><td>-R$ 18.472,87</td><td><span class="pct red">2,42%</span></td>
-      </tr>
-      <tr>
-        <td>Venda Direta</td><td>—</td><td>R$ 1.263,00</td><td>—</td><td>R$ 1.263,00</td><td>—</td><td>—</td><td>—</td><td>—</td>
-      </tr>
-      <tr class="total">
-        <td>Total da loja</td><td>R$ 1.250.000,00</td><td>R$ 74.823,70</td><td>R$ 214.958,94</td><td>R$ 289.782,64</td><td>R$ 12.576,82</td><td>R$ 100.000,00</td><td>-R$ 87.423,18</td><td><span class="pct">4,34%</span></td>
-      </tr>
-    </tbody>
-  </table>
-  </div>
+  <section aria-label="Desempenho por consultor">
+    <div class="section-head">
+      <h2>Desempenho por consultor</h2>
+      <p>% de Serviços = Serviços ÷ (Faturamento GM + Delivery) × 100</p>
+    </div>
+    <div class="legend">
+      <span><i class="dot red"></i> Abaixo de 6% — vermelho</span>
+      <span><i class="dot yellow"></i> Acima de 6% até 7% — amarelo</span>
+      <span><i class="dot green"></i> Acima de 7% — verde</span>
+    </div>
+    <div class="consultants">
+      <article class="consultant">
+        <div class="consultant-top">
+          <div>
+            <h3>Robegilson Araujo dos Santos</h3>
+            <div class="role">1º no ranking do mês</div>
+          </div>
+          <span class="pct red">2,59%</span>
+        </div>
+        <div class="total"><small>Total vendido</small>R$ 81.393,91</div>
+        <div class="mini-stats">
+          <div><span class="l">Faturamento GM</span><span class="v">R$ 19.368,00</span></div>
+          <div><span class="l">Delivery</span><span class="v">R$ 62.025,91</span></div>
+          <div><span class="l">Serviços</span><span class="v">R$ 2.108,88</span></div>
+        </div>
+        <div class="meta-line"><span>Meta: R$ 250.000,00</span><strong>32,56%</strong></div>
+        <div class="progress"><div style="width: 32.56%"></div></div>
+        <div class="meta-line"><span>Meta GA: R$ 20.000,00</span><strong class="neg" style="color: var(--red)">-R$ 17.891,12</strong></div>
+      </article>
+
+      <article class="consultant">
+        <div class="consultant-top">
+          <div>
+            <h3>Mayra Fernanda Oliveira Caetano</h3>
+            <div class="role">2º no ranking do mês</div>
+          </div>
+          <span class="pct red">2,42%</span>
+        </div>
+        <div class="total"><small>Total vendido</small>R$ 63.003,45</div>
+        <div class="mini-stats">
+          <div><span class="l">Faturamento GM</span><span class="v">R$ 6.750,00</span></div>
+          <div><span class="l">Delivery</span><span class="v">R$ 56.253,45</span></div>
+          <div><span class="l">Serviços</span><span class="v">R$ 1.527,13</span></div>
+        </div>
+        <div class="meta-line"><span>Meta: R$ 250.000,00</span><strong>25,20%</strong></div>
+        <div class="progress"><div style="width: 25.20%"></div></div>
+        <div class="meta-line"><span>Meta GA: R$ 20.000,00</span><strong style="color: var(--red)">-R$ 18.472,87</strong></div>
+      </article>
+
+      <article class="consultant">
+        <div class="consultant-top">
+          <div>
+            <h3>Laiane Dutra da Silva</h3>
+            <div class="role">3º no ranking do mês</div>
+          </div>
+          <span class="pct red">5,57%</span>
+        </div>
+        <div class="total"><small>Total vendido</small>R$ 56.087,93</div>
+        <div class="mini-stats">
+          <div><span class="l">Faturamento GM</span><span class="v">R$ 19.188,20</span></div>
+          <div><span class="l">Delivery</span><span class="v">R$ 36.899,73</span></div>
+          <div><span class="l">Serviços</span><span class="v">R$ 3.123,20</span></div>
+        </div>
+        <div class="meta-line"><span>Meta: R$ 250.000,00</span><strong>22,44%</strong></div>
+        <div class="progress"><div style="width: 22.44%"></div></div>
+        <div class="meta-line"><span>Meta GA: R$ 20.000,00</span><strong style="color: var(--red)">-R$ 16.876,80</strong></div>
+      </article>
+
+      <article class="consultant">
+        <div class="consultant-top">
+          <div>
+            <h3>Jaime da Cruz Braga Costa</h3>
+            <div class="role">4º no ranking do mês</div>
+          </div>
+          <span class="pct green">7,74%</span>
+        </div>
+        <div class="total"><small>Total vendido</small>R$ 49.284,85</div>
+        <div class="mini-stats">
+          <div><span class="l">Faturamento GM</span><span class="v">R$ 17.609,50</span></div>
+          <div><span class="l">Delivery</span><span class="v">R$ 31.675,35</span></div>
+          <div><span class="l">Serviços</span><span class="v">R$ 3.813,71</span></div>
+        </div>
+        <div class="meta-line"><span>Meta: R$ 250.000,00</span><strong>19,71%</strong></div>
+        <div class="progress"><div style="width: 19.71%"></div></div>
+        <div class="meta-line"><span>Meta GA: R$ 20.000,00</span><strong style="color: var(--red)">-R$ 16.186,29</strong></div>
+      </article>
+
+      <article class="consultant">
+        <div class="consultant-top">
+          <div>
+            <h3>Elisiane Rabelo dos Santos</h3>
+            <div class="role">5º no ranking do mês</div>
+          </div>
+          <span class="pct red">5,17%</span>
+        </div>
+        <div class="total"><small>Total vendido</small>R$ 38.749,50</div>
+        <div class="mini-stats">
+          <div><span class="l">Faturamento GM</span><span class="v">R$ 10.645,00</span></div>
+          <div><span class="l">Delivery</span><span class="v">R$ 28.104,50</span></div>
+          <div><span class="l">Serviços</span><span class="v">R$ 2.003,90</span></div>
+        </div>
+        <div class="meta-line"><span>Meta: R$ 250.000,00</span><strong>15,50%</strong></div>
+        <div class="progress"><div style="width: 15.50%"></div></div>
+        <div class="meta-line"><span>Meta GA: R$ 20.000,00</span><strong style="color: var(--red)">-R$ 17.996,10</strong></div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-label="Vendas de dezembro por consultor">
+    <div class="section-head">
+      <h2>Vendas de dezembro por consultor</h2>
+    </div>
+    <p class="rule">% de Serviços = Serviços ÷ (Faturamento GM + Delivery) × 100</p>
+    <div class="table-card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Consultor</th><th>Meta</th><th>Faturamento GM</th><th>Delivery</th><th>Total</th><th>Serviços</th><th>Meta GA</th><th>Desvio GA</th><th>% Serviços</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Laiane Dutra da Silva</td><td>R$ 250.000,00</td><td>R$ 19.188,20</td><td>R$ 36.899,73</td><td>R$ 56.087,93</td><td>R$ 3.123,20</td><td>R$ 20.000,00</td><td><span class="neg">-R$ 16.876,80</span></td><td><span class="pct red">5,57%</span></td>
+            </tr>
+            <tr>
+              <td>Robegilson Araujo dos Santos</td><td>R$ 250.000,00</td><td>R$ 19.368,00</td><td>R$ 62.025,91</td><td>R$ 81.393,91</td><td>R$ 2.108,88</td><td>R$ 20.000,00</td><td><span class="neg">-R$ 17.891,12</span></td><td><span class="pct red">2,59%</span></td>
+            </tr>
+            <tr>
+              <td>Jaime da Cruz Braga Costa</td><td>R$ 250.000,00</td><td>R$ 17.609,50</td><td>R$ 31.675,35</td><td>R$ 49.284,85</td><td>R$ 3.813,71</td><td>R$ 20.000,00</td><td><span class="neg">-R$ 16.186,29</span></td><td><span class="pct green">7,74%</span></td>
+            </tr>
+            <tr>
+              <td>Elisiane Rabelo dos Santos</td><td>R$ 250.000,00</td><td>R$ 10.645,00</td><td>R$ 28.104,50</td><td>R$ 38.749,50</td><td>R$ 2.003,90</td><td>R$ 20.000,00</td><td><span class="neg">-R$ 17.996,10</span></td><td><span class="pct red">5,17%</span></td>
+            </tr>
+            <tr>
+              <td>Mayra Fernanda Oliveira Caetano</td><td>R$ 250.000,00</td><td>R$ 6.750,00</td><td>R$ 56.253,45</td><td>R$ 63.003,45</td><td>R$ 1.527,13</td><td>R$ 20.000,00</td><td><span class="neg">-R$ 18.472,87</span></td><td><span class="pct red">2,42%</span></td>
+            </tr>
+            <tr>
+              <td>Venda Direta</td><td>—</td><td>R$ 1.263,00</td><td>—</td><td>R$ 1.263,00</td><td>—</td><td>—</td><td>—</td><td>—</td>
+            </tr>
+            <tr class="total">
+              <td>Total da loja</td><td>R$ 1.250.000,00</td><td>R$ 74.823,70</td><td>R$ 214.958,94</td><td>R$ 289.782,64</td><td>R$ 12.576,82</td><td>R$ 100.000,00</td><td><span class="neg">-R$ 87.423,18</span></td><td><span class="pct neutral">4,34%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
   <div class="note">
     Página somente para visualização, sem login, sem cadastro e sem edição.
     Acesso apenas por link enviado pelo gerente — esta página não é divulgada em buscadores.
   </div>
 </main>
-<footer>Desenvolvido por Leilson Frazão Silva</footer>
+<footer>Desenvolvido por <strong>Leilson Frazão Silva</strong></footer>
 </body>
 </html>

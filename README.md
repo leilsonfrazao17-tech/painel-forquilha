@@ -32,6 +32,14 @@ Tabelas: `consultants`, `goals`, `daily_sales` (mesma data + consultor substitui
 o lançamento anterior, sem duplicar) e `audit_log`. Nenhuma chave de API ou segredo
 é guardada neste repositório.
 
+## Visual
+
+Layout redesenhado em dezembro de 2026, mantendo todos os dados e regras: cabeçalho
+em azul-marinho com destaque vermelho da marca, cartões de resumo da loja com
+barras de progresso da meta, ranking com destaque para o 1º lugar, cartões
+individuais por consultor e tabela completa. Responsivo para celular e computador,
+sem dependências externas (sem fontes ou scripts de fora).
+
 ## Deploy na Vercel
 
 Importe este repositório na Vercel como site estático. O `index.html` está na raiz;
