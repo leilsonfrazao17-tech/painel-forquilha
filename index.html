@@ -376,6 +376,49 @@
   }
   footer strong { color: var(--ink-soft); }
 
+  /* ---------- Mobile detail cards (same data as the table) ---------- */
+  .detail-cards { display: none; }
+  .detail-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .detail-card:last-child { margin-bottom: 0; }
+  .detail-card.total-card { background: var(--surface-soft); border-width: 2px; }
+  .detail-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 4px;
+  }
+  .detail-head h3 { margin: 0; font-size: 1.05rem; letter-spacing: -.01em; }
+  .detail-head .role { font-size: .85rem; color: var(--muted); margin-top: 2px; }
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: .95rem;
+  }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-row .l { color: var(--muted); font-weight: 600; }
+  .detail-row .v { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .detail-row .v.total-value { font-size: 1.1rem; font-weight: 800; }
+  .detail-row .v .neg { color: var(--red); font-weight: 650; }
+
+  @media (max-width: 760px) {
+    .table-card { display: none; }
+    .detail-cards { display: grid; gap: 0; }
+  }
+
   @media (max-width: 900px) {
     .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .rank-bar { display: none; }
@@ -616,6 +659,113 @@
           </tbody>
         </table>
       </div>
+    </div>
+
+    <div class="detail-cards" aria-label="Vendas de dezembro por consultor — versão para celular">
+      <article class="detail-card">
+        <div class="detail-head">
+          <div><h3>Laiane Dutra da Silva</h3><div class="role">Consultora</div></div>
+          <span class="pct red">5,57%</span>
+        </div>
+        <div class="detail-row"><span class="l">Meta</span><span class="v">R$ 250.000,00</span></div>
+        <div class="detail-row"><span class="l">Faturamento GM</span><span class="v">R$ 19.188,20</span></div>
+        <div class="detail-row"><span class="l">Delivery</span><span class="v">R$ 36.899,73</span></div>
+        <div class="detail-row"><span class="l">Total</span><span class="v total-value">R$ 56.087,93</span></div>
+        <div class="detail-row"><span class="l">Serviços</span><span class="v">R$ 3.123,20</span></div>
+        <div class="detail-row"><span class="l">Meta GA</span><span class="v">R$ 20.000,00</span></div>
+        <div class="detail-row"><span class="l">Desvio GA</span><span class="v"><span class="neg">-R$ 16.876,80</span></span></div>
+        <div class="detail-row"><span class="l">% Serviços</span><span class="v"><span class="pct red">5,57%</span></span></div>
+      </article>
+
+      <article class="detail-card">
+        <div class="detail-head">
+          <div><h3>Robegilson Araujo dos Santos</h3><div class="role">Consultor</div></div>
+          <span class="pct red">2,59%</span>
+        </div>
+        <div class="detail-row"><span class="l">Meta</span><span class="v">R$ 250.000,00</span></div>
+        <div class="detail-row"><span class="l">Faturamento GM</span><span class="v">R$ 19.368,00</span></div>
+        <div class="detail-row"><span class="l">Delivery</span><span class="v">R$ 62.025,91</span></div>
+        <div class="detail-row"><span class="l">Total</span><span class="v total-value">R$ 81.393,91</span></div>
+        <div class="detail-row"><span class="l">Serviços</span><span class="v">R$ 2.108,88</span></div>
+        <div class="detail-row"><span class="l">Meta GA</span><span class="v">R$ 20.000,00</span></div>
+        <div class="detail-row"><span class="l">Desvio GA</span><span class="v"><span class="neg">-R$ 17.891,12</span></span></div>
+        <div class="detail-row"><span class="l">% Serviços</span><span class="v"><span class="pct red">2,59%</span></span></div>
+      </article>
+
+      <article class="detail-card">
+        <div class="detail-head">
+          <div><h3>Jaime da Cruz Braga Costa</h3><div class="role">Consultor</div></div>
+          <span class="pct green">7,74%</span>
+        </div>
+        <div class="detail-row"><span class="l">Meta</span><span class="v">R$ 250.000,00</span></div>
+        <div class="detail-row"><span class="l">Faturamento GM</span><span class="v">R$ 17.609,50</span></div>
+        <div class="detail-row"><span class="l">Delivery</span><span class="v">R$ 31.675,35</span></div>
+        <div class="detail-row"><span class="l">Total</span><span class="v total-value">R$ 49.284,85</span></div>
+        <div class="detail-row"><span class="l">Serviços</span><span class="v">R$ 3.813,71</span></div>
+        <div class="detail-row"><span class="l">Meta GA</span><span class="v">R$ 20.000,00</span></div>
+        <div class="detail-row"><span class="l">Desvio GA</span><span class="v"><span class="neg">-R$ 16.186,29</span></span></div>
+        <div class="detail-row"><span class="l">% Serviços</span><span class="v"><span class="pct green">7,74%</span></span></div>
+      </article>
+
+      <article class="detail-card">
+        <div class="detail-head">
+          <div><h3>Elisiane Rabelo dos Santos</h3><div class="role">Consultora</div></div>
+          <span class="pct red">5,17%</span>
+        </div>
+        <div class="detail-row"><span class="l">Meta</span><span class="v">R$ 250.000,00</span></div>
+        <div class="detail-row"><span class="l">Faturamento GM</span><span class="v">R$ 10.645,00</span></div>
+        <div class="detail-row"><span class="l">Delivery</span><span class="v">R$ 28.104,50</span></div>
+        <div class="detail-row"><span class="l">Total</span><span class="v total-value">R$ 38.749,50</span></div>
+        <div class="detail-row"><span class="l">Serviços</span><span class="v">R$ 2.003,90</span></div>
+        <div class="detail-row"><span class="l">Meta GA</span><span class="v">R$ 20.000,00</span></div>
+        <div class="detail-row"><span class="l">Desvio GA</span><span class="v"><span class="neg">-R$ 17.996,10</span></span></div>
+        <div class="detail-row"><span class="l">% Serviços</span><span class="v"><span class="pct red">5,17%</span></span></div>
+      </article>
+
+      <article class="detail-card">
+        <div class="detail-head">
+          <div><h3>Mayra Fernanda Oliveira Caetano</h3><div class="role">Consultora</div></div>
+          <span class="pct red">2,42%</span>
+        </div>
+        <div class="detail-row"><span class="l">Meta</span><span class="v">R$ 250.000,00</span></div>
+        <div class="detail-row"><span class="l">Faturamento GM</span><span class="v">R$ 6.750,00</span></div>
+        <div class="detail-row"><span class="l">Delivery</span><span class="v">R$ 56.253,45</span></div>
+        <div class="detail-row"><span class="l">Total</span><span class="v total-value">R$ 63.003,45</span></div>
+        <div class="detail-row"><span class="l">Serviços</span><span class="v">R$ 1.527,13</span></div>
+        <div class="detail-row"><span class="l">Meta GA</span><span class="v">R$ 20.000,00</span></div>
+        <div class="detail-row"><span class="l">Desvio GA</span><span class="v"><span class="neg">-R$ 18.472,87</span></span></div>
+        <div class="detail-row"><span class="l">% Serviços</span><span class="v"><span class="pct red">2,42%</span></span></div>
+      </article>
+
+      <article class="detail-card">
+        <div class="detail-head">
+          <div><h3>Venda Direta</h3><div class="role">Venda da loja</div></div>
+          <span class="pct neutral">—</span>
+        </div>
+        <div class="detail-row"><span class="l">Meta</span><span class="v">—</span></div>
+        <div class="detail-row"><span class="l">Faturamento GM</span><span class="v">R$ 1.263,00</span></div>
+        <div class="detail-row"><span class="l">Delivery</span><span class="v">—</span></div>
+        <div class="detail-row"><span class="l">Total</span><span class="v total-value">R$ 1.263,00</span></div>
+        <div class="detail-row"><span class="l">Serviços</span><span class="v">—</span></div>
+        <div class="detail-row"><span class="l">Meta GA</span><span class="v">—</span></div>
+        <div class="detail-row"><span class="l">Desvio GA</span><span class="v">—</span></div>
+        <div class="detail-row"><span class="l">% Serviços</span><span class="v">—</span></div>
+      </article>
+
+      <article class="detail-card total-card">
+        <div class="detail-head">
+          <div><h3>Total da loja</h3><div class="role">Dezembro de 2026</div></div>
+          <span class="pct neutral">4,34%</span>
+        </div>
+        <div class="detail-row"><span class="l">Meta</span><span class="v">R$ 1.250.000,00</span></div>
+        <div class="detail-row"><span class="l">Faturamento GM</span><span class="v">R$ 74.823,70</span></div>
+        <div class="detail-row"><span class="l">Delivery</span><span class="v">R$ 214.958,94</span></div>
+        <div class="detail-row"><span class="l">Total</span><span class="v total-value">R$ 289.782,64</span></div>
+        <div class="detail-row"><span class="l">Serviços</span><span class="v">R$ 12.576,82</span></div>
+        <div class="detail-row"><span class="l">Meta GA</span><span class="v">R$ 100.000,00</span></div>
+        <div class="detail-row"><span class="l">Desvio GA</span><span class="v"><span class="neg">-R$ 87.423,18</span></span></div>
+        <div class="detail-row"><span class="l">% Serviços</span><span class="v"><span class="pct neutral">4,34%</span></span></div>
+      </article>
     </div>
   </section>
 
