@@ -228,6 +228,99 @@
   .progress > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--navy-mid), var(--blue-light)); }
   .progress.red > div { background: linear-gradient(90deg, var(--blue), var(--blue-light)); }
 
+  /* ---------- Destaques com troféu ---------- */
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 30px;
+  }
+  .highlight-card {
+    background: linear-gradient(135deg, #0a1a30 0%, #0f2440 55%, #16345c 100%);
+    color: #ffffff;
+    border: 1px solid #2a4a73;
+    border-radius: 22px;
+    box-shadow: 0 18px 38px rgba(10, 26, 48, .30);
+    padding: 22px 22px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .highlight-card::after {
+    content: "";
+    position: absolute;
+    right: -46px;
+    top: -70px;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201, 154, 63, .28) 0%, rgba(201, 154, 63, 0) 68%);
+  }
+  .highlight-card .trophy {
+    font-size: 2.1rem;
+    line-height: 1;
+    display: inline-block;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .35));
+  }
+  .highlight-card .highlight-label {
+    font-size: .74rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #f3d68a;
+    margin-top: 10px;
+  }
+  .highlight-card h3 {
+    margin: 6px 0 0;
+    font-size: 1.25rem;
+    line-height: 1.25;
+    color: #ffffff;
+    position: relative;
+    z-index: 1;
+  }
+  .highlight-card .highlight-value {
+    margin-top: 10px;
+    font-size: clamp(1.45rem, 3.4vw, 1.85rem);
+    font-weight: 800;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+    position: relative;
+    z-index: 1;
+  }
+  .highlight-card .highlight-detail {
+    margin-top: 4px;
+    color: #c9d6e8;
+    font-size: .95rem;
+    position: relative;
+    z-index: 1;
+  }
+  .highlight-card .highlight-detail strong { color: #ffffff; }
+  .highlight-card .highlight-badge {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #0f2440;
+    background: linear-gradient(90deg, #e8c268, #c99a3f);
+    padding: 6px 12px;
+    border-radius: 999px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- Como ler o painel (no final) ---------- */
+  .how-to-read {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 20px 22px;
+  }
+  .how-to-read h2 { font-size: 1.15rem; }
+  .how-to-read .rule { margin: 12px 0 14px; }
+  .how-to-read .legend { margin: 0; }
+
   /* ---------- Sections ---------- */
   section { margin-top: 36px; }
   .section-head {
@@ -471,6 +564,8 @@
     .hero-inner { padding: 34px 18px 32px; }
     main { padding: 22px 14px 32px; }
     .kpis { grid-template-columns: 1fr 1fr; gap: 11px; margin-top: -20px; }
+    .highlights { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
+    .highlight-card { padding: 18px; }
     .kpi { padding: 15px; }
     .kpi .value { font-size: 1.25rem; }
     .ranking li { flex-wrap: wrap; }
@@ -520,6 +615,25 @@
     </div>
   </section>
 
+  <section class="highlights" aria-label="Destaques do mês">
+    <article class="highlight-card">
+      <span class="trophy" aria-hidden="true">🏆</span>
+      <div class="highlight-label">Melhor em Garantia</div>
+      <h3>Jaime da Cruz Braga Costa</h3>
+      <div class="highlight-value">10,48% de serviços</div>
+      <div class="highlight-detail"><strong>R$ 5.162,80</strong> em serviços — o maior % e o maior valor de garantia do mês</div>
+      <span class="highlight-badge">🥇 Destaque em garantia</span>
+    </article>
+    <article class="highlight-card">
+      <span class="trophy" aria-hidden="true">🏆</span>
+      <div class="highlight-label">Melhor em Faturamento Total</div>
+      <h3>Robegilson Araujo dos Santos</h3>
+      <div class="highlight-value">R$ 81.393,91</div>
+      <div class="highlight-detail">Total vendido — <strong>1º no ranking</strong> do mês</div>
+      <span class="highlight-badge">🥇 Destaque em faturamento</span>
+    </article>
+  </section>
+
   <section aria-label="Ranking do mês">
     <div class="section-head">
       <h2>Ranking do mês — por total vendido</h2>
@@ -560,15 +674,6 @@
   </section>
 
   <section aria-label="Desempenho por consultor">
-    <div class="section-head">
-      <h2>Desempenho por consultor</h2>
-      <p>% de Serviços = Serviços ÷ (Faturamento GM + Delivery) × 100</p>
-    </div>
-    <div class="legend">
-      <span><i class="dot red"></i> Abaixo de 6% — vermelho</span>
-      <span><i class="dot yellow"></i> Acima de 6% até 7% — amarelo</span>
-      <span><i class="dot green"></i> Acima de 7% — verde</span>
-    </div>
     <div class="consultants">
       <article class="consultant">
         <div class="consultant-top">
@@ -819,6 +924,16 @@
     Página somente para visualização, sem login, sem cadastro e sem edição.
     Acesso apenas por link enviado pelo gerente — esta página não é divulgada em buscadores.
   </div>
+
+  <section class="how-to-read" aria-label="Como ler o painel">
+    <h2>Como ler o painel</h2>
+    <p class="rule">% de Serviços = Serviços ÷ (Faturamento GM + Delivery) × 100</p>
+    <div class="legend">
+      <span><i class="dot red"></i> Abaixo de 6% — vermelho</span>
+      <span><i class="dot yellow"></i> Acima de 6% até 7% — amarelo</span>
+      <span><i class="dot green"></i> Acima de 7% — verde</span>
+    </div>
+  </section>
 </main>
 <footer>Desenvolvido por <strong>Leilson Frazão Silva</strong></footer>
 <script>
