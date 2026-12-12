@@ -3,7 +3,7 @@
    atualiza o cache quando uma nova versão é publicada.
    Para forçar a atualização em todos os aparelhos, basta mudar
    o valor de CACHE_NAME abaixo a cada publicação. */
-const CACHE_NAME = "painel-forquilha-v3";
+const CACHE_NAME = "painel-forquilha-v4";
 const ASSETS = [
   "/",
   "/index.html",
