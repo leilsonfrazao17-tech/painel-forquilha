@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Painel de Vendas Loja 198 Forquilha Eletro Mateus</title>
-<meta name="description" content="Painel de Vendas Loja 198 Forquilha Eletro Mateus — desempenho dos consultores em dezembro de 2026: faturamento, delivery, serviços e ranking.">
+<meta name="description" content="Painel de Vendas Loja 198 Forquilha Eletro Mateus — desempenho dos consultores em dezembro de 2026: venda GM + delivery, serviços e ranking.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#faf5ee">
 <meta name="mobile-web-app-capable" content="yes">
@@ -170,7 +170,7 @@
   /* ---------- KPI cards ---------- */
   .kpis {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
     margin-top: -24px;
     position: relative;
@@ -410,7 +410,7 @@
   .consultant .total small { display: block; font-size: .74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   .mini-stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr;
     gap: 8px;
     border-top: 1px solid var(--line);
     padding-top: 13px;
@@ -461,7 +461,7 @@
     overflow: hidden;
   }
   .table-wrap { overflow-x: auto; }
-  table { width: 100%; min-width: 860px; border-collapse: collapse; }
+  table { width: 100%; min-width: 720px; border-collapse: collapse; }
   th, td {
     padding: 13px 14px;
     text-align: right;
@@ -552,7 +552,7 @@
   }
 
   @media (max-width: 900px) {
-    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .rank-bar { display: none; }
   }
   @media (max-width: 640px) {
@@ -561,6 +561,7 @@
     .brand-logo { height: 52px; }
     main { padding: 22px 14px 32px; }
     .kpis { grid-template-columns: 1fr 1fr; gap: 11px; margin-top: -20px; }
+    .kpis .kpi:first-child { grid-column: 1 / -1; }
     .highlights { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
     .highlight-card { padding: 18px; }
     .kpi { padding: 15px; }
@@ -581,7 +582,7 @@
   <div class="hero-inner">
     <img class="brand-logo" src="data:image/webp;base64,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" alt="Eletro Mateus">
     <h1>Painel de Vendas <span>— Loja 198 Forquilha</span></h1>
-    <p>Desempenho dos consultores, faturamento, delivery e serviços em um só lugar.</p>
+    <p>Desempenho dos consultores, venda GM + delivery e serviços em um só lugar.</p>
     <span class="month">Dezembro de 2026 — dados até 12/12/2026</span>
   </div>
 </header>
@@ -589,19 +590,10 @@
 <main>
   <section class="kpis" aria-label="Resumo da loja">
     <div class="kpi accent-red">
-      <div class="label">Total da loja</div>
+      <div class="label">Total da loja — venda GM + Delivery</div>
       <div class="value">R$ 424.803,20</div>
       <div class="sub">Meta: <strong>R$ 1.250.000,00</strong> — 33,98% atingido</div>
       <div class="progress"><div style="width: 33.98%"></div></div>
-    </div>
-    <div class="kpi">
-      <div class="label">Faturamento GM</div>
-      <div class="value">R$ 126.592,80</div>
-    </div>
-    <div class="kpi">
-      <div class="label">Faturamento Delivery — Mateus Mais</div>
-      <div class="value">R$ 298.210,40</div>
-      <div class="sub">Mateus Mais</div>
     </div>
     <div class="kpi accent-gold">
       <div class="label">Serviços (GA)</div>
@@ -612,7 +604,7 @@
     <div class="kpi accent-green">
       <div class="label">% de Serviços</div>
       <div class="value">5,15%</div>
-      <div class="sub">Serviços ÷ (Faturamento GM + Delivery)</div>
+      <div class="sub">Serviços ÷ venda total (GM + Delivery)</div>
     </div>
   </section>
 
@@ -680,10 +672,8 @@
           </div>
           <span class="pct red">3,06%</span>
         </div>
-        <div class="total"><small>Total vendido</small>R$ 91.616,20</div>
+        <div class="total"><small>Venda GM + Delivery</small>R$ 91.616,20</div>
         <div class="mini-stats">
-          <div><span class="l">Faturamento GM</span><span class="v">R$ 26.716,49</span></div>
-          <div><span class="l">Delivery</span><span class="v">R$ 64.899,71</span></div>
           <div><span class="l">Serviços</span><span class="v">R$ 2.799,11</span></div>
         </div>
         <div class="meta-line"><span>Meta: R$ 250.000,00</span><strong>36,65%</strong></div>
@@ -697,10 +687,8 @@
           </div>
           <span class="pct yellow">6,83%</span>
         </div>
-        <div class="total"><small>Total vendido</small>R$ 87.521,43</div>
+        <div class="total"><small>Venda GM + Delivery</small>R$ 87.521,43</div>
         <div class="mini-stats">
-          <div><span class="l">Faturamento GM</span><span class="v">R$ 25.007,71</span></div>
-          <div><span class="l">Delivery</span><span class="v">R$ 62.513,72</span></div>
           <div><span class="l">Serviços</span><span class="v">R$ 5.981,92</span></div>
         </div>
         <div class="meta-line"><span>Meta: R$ 250.000,00</span><strong>35,01%</strong></div>
@@ -714,10 +702,8 @@
           </div>
           <span class="pct red">5,52%</span>
         </div>
-        <div class="total"><small>Total vendido</small>R$ 85.076,49</div>
+        <div class="total"><small>Venda GM + Delivery</small>R$ 85.076,49</div>
         <div class="mini-stats">
-          <div><span class="l">Faturamento GM</span><span class="v">R$ 16.223,20</span></div>
-          <div><span class="l">Delivery</span><span class="v">R$ 68.853,29</span></div>
           <div><span class="l">Serviços</span><span class="v">R$ 4.692,58</span></div>
         </div>
         <div class="meta-line"><span>Meta: R$ 250.000,00</span><strong>34,03%</strong></div>
@@ -731,10 +717,8 @@
           </div>
           <span class="pct red">4,30%</span>
         </div>
-        <div class="total"><small>Total vendido</small>R$ 80.048,76</div>
+        <div class="total"><small>Venda GM + Delivery</small>R$ 80.048,76</div>
         <div class="mini-stats">
-          <div><span class="l">Faturamento GM</span><span class="v">R$ 28.251,30</span></div>
-          <div><span class="l">Delivery</span><span class="v">R$ 51.797,46</span></div>
           <div><span class="l">Serviços</span><span class="v">R$ 3.445,67</span></div>
         </div>
         <div class="meta-line"><span>Meta: R$ 250.000,00</span><strong>32,02%</strong></div>
@@ -748,10 +732,8 @@
           </div>
           <span class="pct yellow">6,43%</span>
         </div>
-        <div class="total"><small>Total vendido</small>R$ 77.103,15</div>
+        <div class="total"><small>Venda GM + Delivery</small>R$ 77.103,15</div>
         <div class="mini-stats">
-          <div><span class="l">Faturamento GM</span><span class="v">R$ 29.399,10</span></div>
-          <div><span class="l">Delivery</span><span class="v">R$ 47.704,05</span></div>
           <div><span class="l">Serviços</span><span class="v">R$ 4.956,77</span></div>
         </div>
         <div class="meta-line"><span>Meta: R$ 250.000,00</span><strong>30,84%</strong></div>
@@ -765,30 +747,30 @@
     <div class="section-head">
       <h2>Vendas de dezembro por consultor</h2>
     </div>
-    <p class="rule">% de Serviços = Serviços ÷ (Faturamento GM + Delivery) × 100</p>
+    <p class="rule">% de Serviços = Serviços ÷ venda total (GM + Delivery) × 100</p>
     <div class="table-card">
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Consultor</th><th>Meta</th><th>Faturamento GM</th><th>Delivery</th><th>Total</th><th>Serviços</th><th>Meta GA</th><th>Desvio GA</th><th>% Serviços</th>
+              <th>Consultor</th><th>Meta</th><th>Venda GM + Delivery</th><th>Serviços</th><th>Meta GA</th><th>Desvio GA</th><th>% Serviços</th>
             </tr>
           </thead>
           <tbody>
 <tr>
-              <td>Robegilson Araujo dos Santos</td><td>R$ 250.000,00</td><td>R$ 26.716,49</td><td>R$ 64.899,71</td><td>R$ 91.616,20</td><td>R$ 2.799,11</td><td>R$ 20.000,00</td><td><span class="neg">-R$ 17.200,89</span></td><td><span class="pct red">3,06%</span></td>
+              <td>Robegilson Araujo dos Santos</td><td>R$ 250.000,00</td><td>R$ 91.616,20</td><td>R$ 2.799,11</td><td>R$ 20.000,00</td><td><span class="neg">-R$ 17.200,89</span></td><td><span class="pct red">3,06%</span></td>
             </tr><tr>
-              <td>Jaime da Cruz Braga Costa</td><td>R$ 250.000,00</td><td>R$ 25.007,71</td><td>R$ 62.513,72</td><td>R$ 87.521,43</td><td>R$ 5.981,92</td><td>R$ 20.000,00</td><td><span class="neg">-R$ 14.018,08</span></td><td><span class="pct yellow">6,83%</span></td>
+              <td>Jaime da Cruz Braga Costa</td><td>R$ 250.000,00</td><td>R$ 87.521,43</td><td>R$ 5.981,92</td><td>R$ 20.000,00</td><td><span class="neg">-R$ 14.018,08</span></td><td><span class="pct yellow">6,83%</span></td>
             </tr><tr>
-              <td>Mayra Fernanda Oliveira Caetano</td><td>R$ 250.000,00</td><td>R$ 16.223,20</td><td>R$ 68.853,29</td><td>R$ 85.076,49</td><td>R$ 4.692,58</td><td>R$ 20.000,00</td><td><span class="neg">-R$ 15.307,42</span></td><td><span class="pct red">5,52%</span></td>
+              <td>Mayra Fernanda Oliveira Caetano</td><td>R$ 250.000,00</td><td>R$ 85.076,49</td><td>R$ 4.692,58</td><td>R$ 20.000,00</td><td><span class="neg">-R$ 15.307,42</span></td><td><span class="pct red">5,52%</span></td>
             </tr><tr>
-              <td>Elisiane Rabelo dos Santos</td><td>R$ 250.000,00</td><td>R$ 28.251,30</td><td>R$ 51.797,46</td><td>R$ 80.048,76</td><td>R$ 3.445,67</td><td>R$ 20.000,00</td><td><span class="neg">-R$ 16.554,33</span></td><td><span class="pct red">4,30%</span></td>
+              <td>Elisiane Rabelo dos Santos</td><td>R$ 250.000,00</td><td>R$ 80.048,76</td><td>R$ 3.445,67</td><td>R$ 20.000,00</td><td><span class="neg">-R$ 16.554,33</span></td><td><span class="pct red">4,30%</span></td>
             </tr><tr>
-              <td>Laiane Dutra da Silva</td><td>R$ 250.000,00</td><td>R$ 29.399,10</td><td>R$ 47.704,05</td><td>R$ 77.103,15</td><td>R$ 4.956,77</td><td>R$ 20.000,00</td><td><span class="neg">-R$ 15.043,23</span></td><td><span class="pct yellow">6,43%</span></td>
+              <td>Laiane Dutra da Silva</td><td>R$ 250.000,00</td><td>R$ 77.103,15</td><td>R$ 4.956,77</td><td>R$ 20.000,00</td><td><span class="neg">-R$ 15.043,23</span></td><td><span class="pct yellow">6,43%</span></td>
             </tr><tr>
-              <td>Venda Direta</td><td>—</td><td>R$ 995,00</td><td>R$ 2.442,17</td><td>R$ 3.437,17</td><td>—</td><td>—</td><td>—</td><td>—</td>
+              <td>Venda Direta</td><td>—</td><td>R$ 3.437,17</td><td>—</td><td>—</td><td>—</td><td>—</td>
             </tr><tr class="total">
-              <td>Total da loja</td><td>R$ 1.250.000,00</td><td>R$ 126.592,80</td><td>R$ 298.210,40</td><td>R$ 424.803,20</td><td>R$ 21.876,05</td><td>R$ 100.000,00</td><td><span class="neg">-R$ 78.123,95</span></td><td><span class="pct neutral">5,15%</span></td>
+              <td>Total da loja</td><td>R$ 1.250.000,00</td><td>R$ 424.803,20</td><td>R$ 21.876,05</td><td>R$ 100.000,00</td><td><span class="neg">-R$ 78.123,95</span></td><td><span class="pct neutral">5,15%</span></td>
             </tr>
             </tbody>
         </table>
@@ -802,9 +784,7 @@
           <span class="pct red">3,06%</span>
         </div>
         <div class="detail-row"><span class="l">Meta</span><span class="v">R$ 250.000,00</span></div>
-        <div class="detail-row"><span class="l">Faturamento GM</span><span class="v">R$ 26.716,49</span></div>
-        <div class="detail-row"><span class="l">Delivery</span><span class="v">R$ 64.899,71</span></div>
-        <div class="detail-row"><span class="l">Total</span><span class="v total-value">R$ 91.616,20</span></div>
+        <div class="detail-row"><span class="l">Venda GM + Delivery</span><span class="v total-value">R$ 91.616,20</span></div>
         <div class="detail-row"><span class="l">Serviços</span><span class="v">R$ 2.799,11</span></div>
         <div class="detail-row"><span class="l">Meta GA</span><span class="v">R$ 20.000,00</span></div>
         <div class="detail-row"><span class="l">Desvio GA</span><span class="v"><span class="neg">-R$ 17.200,89</span></span></div>
@@ -815,9 +795,7 @@
           <span class="pct yellow">6,83%</span>
         </div>
         <div class="detail-row"><span class="l">Meta</span><span class="v">R$ 250.000,00</span></div>
-        <div class="detail-row"><span class="l">Faturamento GM</span><span class="v">R$ 25.007,71</span></div>
-        <div class="detail-row"><span class="l">Delivery</span><span class="v">R$ 62.513,72</span></div>
-        <div class="detail-row"><span class="l">Total</span><span class="v total-value">R$ 87.521,43</span></div>
+        <div class="detail-row"><span class="l">Venda GM + Delivery</span><span class="v total-value">R$ 87.521,43</span></div>
         <div class="detail-row"><span class="l">Serviços</span><span class="v">R$ 5.981,92</span></div>
         <div class="detail-row"><span class="l">Meta GA</span><span class="v">R$ 20.000,00</span></div>
         <div class="detail-row"><span class="l">Desvio GA</span><span class="v"><span class="neg">-R$ 14.018,08</span></span></div>
@@ -828,9 +806,7 @@
           <span class="pct red">5,52%</span>
         </div>
         <div class="detail-row"><span class="l">Meta</span><span class="v">R$ 250.000,00</span></div>
-        <div class="detail-row"><span class="l">Faturamento GM</span><span class="v">R$ 16.223,20</span></div>
-        <div class="detail-row"><span class="l">Delivery</span><span class="v">R$ 68.853,29</span></div>
-        <div class="detail-row"><span class="l">Total</span><span class="v total-value">R$ 85.076,49</span></div>
+        <div class="detail-row"><span class="l">Venda GM + Delivery</span><span class="v total-value">R$ 85.076,49</span></div>
         <div class="detail-row"><span class="l">Serviços</span><span class="v">R$ 4.692,58</span></div>
         <div class="detail-row"><span class="l">Meta GA</span><span class="v">R$ 20.000,00</span></div>
         <div class="detail-row"><span class="l">Desvio GA</span><span class="v"><span class="neg">-R$ 15.307,42</span></span></div>
@@ -841,9 +817,7 @@
           <span class="pct red">4,30%</span>
         </div>
         <div class="detail-row"><span class="l">Meta</span><span class="v">R$ 250.000,00</span></div>
-        <div class="detail-row"><span class="l">Faturamento GM</span><span class="v">R$ 28.251,30</span></div>
-        <div class="detail-row"><span class="l">Delivery</span><span class="v">R$ 51.797,46</span></div>
-        <div class="detail-row"><span class="l">Total</span><span class="v total-value">R$ 80.048,76</span></div>
+        <div class="detail-row"><span class="l">Venda GM + Delivery</span><span class="v total-value">R$ 80.048,76</span></div>
         <div class="detail-row"><span class="l">Serviços</span><span class="v">R$ 3.445,67</span></div>
         <div class="detail-row"><span class="l">Meta GA</span><span class="v">R$ 20.000,00</span></div>
         <div class="detail-row"><span class="l">Desvio GA</span><span class="v"><span class="neg">-R$ 16.554,33</span></span></div>
@@ -854,9 +828,7 @@
           <span class="pct yellow">6,43%</span>
         </div>
         <div class="detail-row"><span class="l">Meta</span><span class="v">R$ 250.000,00</span></div>
-        <div class="detail-row"><span class="l">Faturamento GM</span><span class="v">R$ 29.399,10</span></div>
-        <div class="detail-row"><span class="l">Delivery</span><span class="v">R$ 47.704,05</span></div>
-        <div class="detail-row"><span class="l">Total</span><span class="v total-value">R$ 77.103,15</span></div>
+        <div class="detail-row"><span class="l">Venda GM + Delivery</span><span class="v total-value">R$ 77.103,15</span></div>
         <div class="detail-row"><span class="l">Serviços</span><span class="v">R$ 4.956,77</span></div>
         <div class="detail-row"><span class="l">Meta GA</span><span class="v">R$ 20.000,00</span></div>
         <div class="detail-row"><span class="l">Desvio GA</span><span class="v"><span class="neg">-R$ 15.043,23</span></span></div>
@@ -867,9 +839,7 @@
           <span class="pct neutral">—</span>
         </div>
         <div class="detail-row"><span class="l">Meta</span><span class="v">—</span></div>
-        <div class="detail-row"><span class="l">Faturamento GM</span><span class="v">R$ 995,00</span></div>
-        <div class="detail-row"><span class="l">Delivery</span><span class="v">R$ 2.442,17</span></div>
-        <div class="detail-row"><span class="l">Total</span><span class="v total-value">R$ 3.437,17</span></div>
+        <div class="detail-row"><span class="l">Venda GM + Delivery</span><span class="v total-value">R$ 3.437,17</span></div>
         <div class="detail-row"><span class="l">Serviços</span><span class="v">—</span></div>
         <div class="detail-row"><span class="l">Meta GA</span><span class="v">—</span></div>
         <div class="detail-row"><span class="l">Desvio GA</span><span class="v">—</span></div>
@@ -880,9 +850,7 @@
           <span class="pct neutral">5,15%</span>
         </div>
         <div class="detail-row"><span class="l">Meta</span><span class="v">R$ 1.250.000,00</span></div>
-        <div class="detail-row"><span class="l">Faturamento GM</span><span class="v">R$ 126.592,80</span></div>
-        <div class="detail-row"><span class="l">Delivery</span><span class="v">R$ 298.210,40</span></div>
-        <div class="detail-row"><span class="l">Total</span><span class="v total-value">R$ 424.803,20</span></div>
+        <div class="detail-row"><span class="l">Venda GM + Delivery</span><span class="v total-value">R$ 424.803,20</span></div>
         <div class="detail-row"><span class="l">Serviços</span><span class="v">R$ 21.876,05</span></div>
         <div class="detail-row"><span class="l">Meta GA</span><span class="v">R$ 100.000,00</span></div>
         <div class="detail-row"><span class="l">Desvio GA</span><span class="v"><span class="neg">-R$ 78.123,95</span></span></div>
@@ -898,7 +866,7 @@
 
   <section class="how-to-read" aria-label="Como ler o painel">
     <h2>Como ler o painel</h2>
-    <p class="rule">% de Serviços = Serviços ÷ (Faturamento GM + Delivery) × 100</p>
+    <p class="rule">% de Serviços = Serviços ÷ venda total (GM + Delivery) × 100</p>
     <div class="legend">
       <span><i class="dot red"></i> Abaixo de 6% — vermelho</span>
       <span><i class="dot yellow"></i> Acima de 6% até 7% — amarelo</span>
