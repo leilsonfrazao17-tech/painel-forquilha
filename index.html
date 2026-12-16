@@ -573,6 +573,35 @@
   @media (max-width: 420px) {
     .kpis { grid-template-columns: 1fr; }
   }
+
+  /* ---------- Grade + meta do dia + detalhe do consultor (16/12/2026) ---------- */
+  .meta-dia-loja{background:linear-gradient(120deg,var(--blue-brand),var(--blue-light));color:#fff;border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin:0 0 18px}
+  .meta-dia-loja .titulo{font-size:.8rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.92}
+  .meta-dia-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+  .meta-dia-grid .rotulo{font-size:.85rem;opacity:.92}
+  .meta-dia-grid .valor{font-size:2rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+  .meta-dia-loja .rodape{font-size:.9rem;margin-top:10px;opacity:.95}
+  .ranking{grid-template-columns:repeat(2,1fr)}
+  .ranking li{cursor:pointer;flex-wrap:wrap}
+  .ranking li:last-child{grid-column:1/-1}
+  .consultants{grid-template-columns:repeat(2,1fr)}
+  .consultant{cursor:pointer}
+  .consultant h3{text-decoration:underline;text-underline-offset:3px}
+  .toque-detalhe{font-size:.82rem;color:var(--blue-brand);font-weight:700}
+  @media(max-width:640px){.ranking,.consultants{grid-template-columns:1fr 1fr}.meta-dia-grid .valor{font-size:1.55rem}.consultant{padding:14px}.consultant .total{font-size:1.15rem}}
+  @media(max-width:420px){.ranking,.consultants{grid-template-columns:1fr}}
+  #detalhe-consultor{position:fixed;inset:0;background:rgba(30,25,18,.55);display:none;align-items:flex-end;justify-content:center;z-index:60;padding:12px}
+  #detalhe-consultor.aberto{display:flex}
+  .detalhe-caixa{background:var(--surface);border-radius:20px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:22px;box-shadow:var(--shadow)}
+  .detalhe-caixa h3{margin:0;color:var(--blue-brand);font-size:1.25rem}
+  .detalhe-grade{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+  .detalhe-item{background:var(--surface-soft);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .detalhe-item.destaque{background:var(--blue-brand);color:#fff;border-color:var(--blue-brand)}
+  .detalhe-item .rotulo{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+  .detalhe-item .valor{font-size:1.3rem;font-weight:800;font-variant-numeric:tabular-nums}
+  .detalhe-item .extra{font-size:.82rem;opacity:.9}
+  .detalhe-performance{line-height:1.75;font-size:.95rem}
+  .detalhe-voltar{margin-top:16px;width:100%;padding:13px;border:0;border-radius:12px;background:var(--blue-brand);color:#fff;font-weight:800;font-size:1rem;cursor:pointer}
 </style>
 
 
@@ -622,6 +651,16 @@
       <div class="value">5,04%</div>
       <div class="sub">Serviços ÷ venda total (GM + Delivery)</div>
     </div>
+  </section>
+
+  
+  <section class="meta-dia-loja" aria-label="Meta do dia da loja">
+    <div class="titulo">🎯 Meta do dia da loja · 13 dias abertos restantes</div>
+    <div class="meta-dia-grid">
+      <div><div class="rotulo">Faturamento por dia</div><div class="valor">55.662</div></div>
+      <div><div class="rotulo">Garantia por dia</div><div class="valor">5.653</div></div>
+    </div>
+    <div class="rodape">Loja: 526.394 (42,11% da meta) · Garantia: 26.506 (5,04%) · Toque no nome de um consultor para ver a meta do dia e a performance dele.</div>
   </section>
 
   <section class="highlights" aria-label="Destaques do mês">
@@ -899,6 +938,61 @@
       });
     });
   }
+</script>
+
+<div id="detalhe-consultor" role="dialog" aria-modal="true"><div class="detalhe-caixa" id="detalhe-conteudo"></div></div>
+<script>
+(function(){
+  // Atualizar a cada publicação: dias abertos decorridos e restantes (incluindo hoje)
+  var DIAS_DECORRIDOS=13, DIAS_RESTANTES=13;
+  function num(t){return parseFloat(String(t).replace(/[^0-9,.-]/g,'').replace(/\./g,'').replace(',','.'))||0;}
+  function fmt(v){return Math.round(v).toLocaleString('pt-BR');}
+  function pct(v){return v.toFixed(2).replace('.',',')+'%';}
+  var dados={};
+  document.querySelectorAll('table tbody tr').forEach(function(tr){
+    var td=tr.querySelectorAll('td'); if(td.length<7) return;
+    var nome=td[0].textContent.trim();
+    dados[nome]={nome:nome,meta:num(td[1].textContent),total:num(td[2].textContent),garantia:num(td[3].textContent),metaGA:num(td[4].textContent),pctServ:num(td[6].textContent)};
+  });
+  var ordem=Object.keys(dados).filter(function(n){return n!=='Total da loja';}).sort(function(a,b){return dados[b].total-dados[a].total;});
+  function abrir(nome){
+    var d=dados[nome]; if(!d) return;
+    var pos=ordem.indexOf(nome)+1;
+    var falta=d.meta-d.total, faltaGA=d.metaGA-d.garantia;
+    var metaDia=falta/DIAS_RESTANTES, metaDiaGA=faltaGA/DIAS_RESTANTES;
+    var ritmo=d.total/DIAS_DECORRIDOS, ritmoGA=d.garantia/DIAS_DECORRIDOS;
+    var projecao=ritmo*(DIAS_DECORRIDOS+DIAS_RESTANTES);
+    var cor=d.pctServ>7?'🟢':(d.pctServ>6?'🟡':'🔴');
+    var sairVermelho=Math.max(0,0.06*d.total-d.garantia);
+    var html='<h3>'+pos+'º '+d.nome+'</h3>'
+      +'<div class="detalhe-grade">'
+      +'<div class="detalhe-item"><div class="rotulo">Vendido</div><div class="valor">'+fmt(d.total)+'</div><div class="extra">'+pct(d.total/d.meta*100)+' da meta · falta '+fmt(falta)+'</div></div>'
+      +'<div class="detalhe-item"><div class="rotulo">Garantia</div><div class="valor">'+fmt(d.garantia)+' · '+pct(d.pctServ)+' '+cor+'</div><div class="extra">meta '+fmt(d.metaGA)+' · falta '+fmt(faltaGA)+'</div></div>'
+      +'<div class="detalhe-item destaque"><div class="rotulo">Meta do dia — vendas</div><div class="valor">'+fmt(metaDia)+'</div><div class="extra">por dia aberto ('+DIAS_RESTANTES+' restantes)</div></div>'
+      +'<div class="detalhe-item destaque"><div class="rotulo">Meta do dia — garantia</div><div class="valor">'+fmt(metaDiaGA)+'</div><div class="extra">por dia aberto</div></div>'
+      +'</div><div class="detalhe-performance"><strong>Performance</strong><br>'
+      +'Ritmo atual: <strong>'+fmt(ritmo)+'/dia</strong> · precisa de <strong>'+fmt(metaDia)+'/dia</strong> '+(ritmo>=metaDia?'✅':'⚠️')+'<br>'
+      +'Projeção no ritmo atual: <strong>'+fmt(projecao)+'</strong> ('+pct(projecao/d.meta*100)+' da meta)<br>'
+      +'Garantia: ritmo '+fmt(ritmoGA)+'/dia · precisa '+fmt(metaDiaGA)+'/dia '+cor+'<br>'
+      +(sairVermelho>0?'Para sair do vermelho da garantia (6%): faltam <strong>'+fmt(sairVermelho)+'</strong>':'Garantia fora do vermelho ✅')
+      +'</div><button class="detalhe-voltar" id="detalhe-voltar">Voltar</button>';
+    document.getElementById('detalhe-conteudo').innerHTML=html;
+    document.getElementById('detalhe-consultor').classList.add('aberto');
+    document.getElementById('detalhe-voltar').addEventListener('click',fechar);
+  }
+  function fechar(){document.getElementById('detalhe-consultor').classList.remove('aberto');}
+  document.getElementById('detalhe-consultor').addEventListener('click',function(e){if(e.target===this)fechar();});
+  document.querySelectorAll('.consultant').forEach(function(card){
+    var h=card.querySelector('h3'); if(!h) return;
+    var dica=document.createElement('div'); dica.className='toque-detalhe'; dica.textContent='Toque para ver meta do dia e performance ›'; card.appendChild(dica);
+    card.addEventListener('click',function(){abrir(h.textContent.trim());});
+  });
+  document.querySelectorAll('.ranking li').forEach(function(li){
+    var n=li.querySelector('.rank-name'); if(!n) return;
+    var nome=n.childNodes[0].textContent.trim();
+    li.addEventListener('click',function(){abrir(nome);});
+  });
+})();
 </script>
 </body>
 </html>
