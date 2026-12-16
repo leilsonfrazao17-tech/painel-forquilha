@@ -602,6 +602,11 @@
   .detalhe-item .extra{font-size:.82rem;opacity:.9}
   .detalhe-performance{line-height:1.75;font-size:.95rem}
   .detalhe-voltar{margin-top:16px;width:100%;padding:13px;border:0;border-radius:12px;background:var(--blue-brand);color:#fff;font-weight:800;font-size:1rem;cursor:pointer}
+
+  .nota-atualizacao{background:var(--surface-soft);border:1px solid var(--line);border-left:5px solid var(--blue-brand);border-radius:14px;padding:16px 18px;margin:0 0 18px}
+  .nota-atualizacao .titulo{font-weight:800;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .versao{background:var(--blue-brand);color:#fff;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800}
+  .nota-atualizacao p{margin:8px 0 0;line-height:1.6}
 </style>
 
 
@@ -661,6 +666,13 @@
       <div><div class="rotulo">Garantia por dia</div><div class="valor">5.653</div></div>
     </div>
     <div class="rodape">Loja: 526.394 (42,11% da meta) · Garantia: 26.506 (5,04%) · Toque no nome de um consultor para ver a meta do dia e a performance dele.</div>
+  </section>
+
+  
+  <section class="nota-atualizacao" aria-label="Nota de atualização">
+    <div class="titulo"><span>📝 Nota de atualização — 16/12/2026</span><span class="versao">Versão 2.0</span></div>
+    <p>Os números foram <strong>corrigidos e conferidos</strong>. O painel agora está em <strong>grade</strong>, com a <strong>meta do dia em destaque</strong> e o detalhe de cada consultor ao tocar no cartão.<br>
+    As atualizações são feitas <strong>diariamente pela manhã</strong>. Se aparecer número antigo, feche e reabra o painel.</p>
   </section>
 
   <section aria-label="Ranking do mês">
@@ -765,7 +777,7 @@
     </div>
   </section>
 </main>
-<footer>Desenvolvido por <strong>Leilson Frazão Silva</strong> — Gerente de Vendas</footer>
+<footer>Desenvolvido por <strong>Leilson Frazão Silva</strong> — Gerente de Vendas · Painel versão 2.0 · 16/12/2026</footer>
 <script>
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
