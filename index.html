@@ -603,10 +603,14 @@
   .detalhe-performance{line-height:1.75;font-size:.95rem}
   .detalhe-voltar{margin-top:16px;width:100%;padding:13px;border:0;border-radius:12px;background:var(--blue-brand);color:#fff;font-weight:800;font-size:1rem;cursor:pointer}
 
-  .nota-atualizacao{background:var(--surface-soft);border:1px solid var(--line);border-left:5px solid var(--blue-brand);border-radius:14px;padding:16px 18px;margin:0 0 18px}
-  .nota-atualizacao .titulo{font-weight:800;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .nota-atualizacao{background:var(--surface-soft);border:1px solid var(--line);border-left:5px solid var(--blue-brand);border-radius:14px;padding:0;margin:0 0 18px}
+  .nota-atualizacao summary{font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;cursor:pointer;list-style:none}
+  .nota-atualizacao summary::-webkit-details-marker{display:none}
+  .nota-atualizacao summary .seta{transition:transform .2s}
+  .nota-atualizacao[open] summary .seta{transform:rotate(180deg)}
   .versao{background:var(--blue-brand);color:#fff;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800}
-  .nota-atualizacao p{margin:8px 0 0;line-height:1.6}
+  .nota-atualizacao .nota-corpo{padding:0 16px 14px}
+  .nota-atualizacao p{margin:0;line-height:1.6}
 </style>
 
 
@@ -655,12 +659,15 @@
   </section>
 
   
-  <section class="nota-atualizacao" aria-label="Nota de atualização">
-    <div class="titulo"><span>📝 Nota de atualização — 21/12/2026</span><span class="versao">Versão 2.5</span></div>
+  <details class="nota-atualizacao" aria-label="Nota de atualização">
+    <summary><span>📝 Nota de atualização — 21/12/2026 <span class="seta">▾</span></span><span class="versao">Versão 2.6</span></summary>
+    <div class="nota-corpo">
     <p>Números atualizados em <strong>21/12/2026</strong> (venda até 20/12): Robegilson lidera o ranking e Mayra saiu do vermelho na garantia (6,33%, melhor percentual).<br>
     <strong>Loja fechada dias 25 e 26/12:</strong> metas do dia recalculadas para 8 dias abertos restantes (68.427 vendas + 8.110 garantia por dia).<br>
+    Nota de atualização agora recolhida: toque na linha acima para ler.<br>
     As atualizações são feitas <strong>diariamente pela manhã</strong>. Se aparecer número antigo, feche e reabra o painel.</p>
-  </section>
+    </div>
+  </details>
 
   <section aria-label="Ranking do mês">
     <div class="section-head"><h2>Ranking do mês</h2><p>Toque no consultor para ver meta do dia e performance</p></div>
@@ -768,7 +775,7 @@
     </div>
   </section>
 </main>
-<footer>Desenvolvido por <strong>Leilson Frazão Silva</strong> — Gerente de Vendas · Painel versão 2.5 · 21/12/2026</footer>
+<footer>Desenvolvido por <strong>Leilson Frazão Silva</strong> — Gerente de Vendas · Painel versão 2.6 · 21/12/2026</footer>
 <script>
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
