@@ -650,28 +650,41 @@
 
   
 <button id="bannerDezembro" style="width:100%;text-align:left;border:0;border-radius:16px;padding:18px 20px;margin:0 0 18px;background:linear-gradient(120deg,#b8860b,#f2c94c);color:#2b2100;font-size:1.15rem;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.15)">🏆 Resultado de dezembro fechado — toque para ver</button>
-<div id="modalDezembro" role="dialog" aria-modal="true" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;padding:18px;overflow:auto">
- <div style="max-width:760px;margin:30px auto;background:#fff;color:#14213d;border-radius:18px;padding:24px;line-height:1.55">
-  <div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><h2 style="margin:0">🏆 Dezembro de 2026 — resultado final</h2><button id="fecharDezembro" style="border:0;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer">Fechar ✕</button></div>
-  <p><strong>Loja:</strong> R$ 1.057.498,43 de venda (84,60% da meta de R$ 1.250.000,00)<br>
-  <strong>Garantia:</strong> R$ 47.467,60 (4,49% da venda; 47,47% da Meta GA de R$ 100.000,00)<br>
-  <strong>Faltou para a meta cheia:</strong> 192.502 de venda + 52.532 de garantia.</p>
-  <h3>Ranking final</h3>
-  <ol>
-   <li><strong>Robegilson Araujo dos Santos</strong> — 245.488,15 (98,20% da meta) · garantia 7.522,94 (3,06%) 🏆 faturamento</li>
-   <li><strong>Laiane Dutra da Silva</strong> — 209.378,08 (83,75%) · garantia 11.881,75 (5,67%)</li>
-   <li><strong>Jaime da Cruz Braga Costa</strong> — 207.037,09 (82,81%) · garantia 9.576,28 (4,63%)</li>
-   <li><strong>Elisiane Rabelo dos Santos</strong> — 205.248,27 (82,10%) · garantia 7.649,88 (3,73%)</li>
-   <li><strong>Mayra Fernanda Oliveira Caetano</strong> — 190.346,84 (76,14%) · garantia 10.836,75 (5,69%) 🏆 melhor garantia</li>
-  </ol>
-  <p>Fontes: VCL EXTRACAO venda líquida 01–31/12/2026 e CredNosso Vlr serviço.</p>
+<div id="modalDezembro" role="dialog" aria-modal="true" style="display:none;position:fixed;inset:0;background:#f4f7fb;z-index:9999;overflow:auto;color:#14213d">
+ <div style="max-width:900px;margin:0 auto;padding:22px 18px 40px;line-height:1.45">
+  <div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div><h2 style="margin:0;font-size:1.7rem">🏆 Dezembro de 2026</h2><p style="margin:4px 0 0;color:#5b6b82">Resultado final separado para conferência</p></div><button id="fecharDezembro" style="border:0;border-radius:12px;padding:12px 16px;font-weight:900;cursor:pointer;background:#14213d;color:#fff">← Voltar</button></div>
+
+  <section style="background:#fff;border-radius:20px;padding:20px;margin-top:20px;box-shadow:0 8px 24px rgba(20,33,61,.08)">
+   <h3 style="margin:0;font-size:1.35rem">💰 Faturamento</h3>
+   <p style="margin:8px 0 16px"><strong>Loja: R$ 1.057.498,43</strong> · 84,60% da meta de R$ 1.250.000,00 · faltaram R$ 192.501,57</p>
+   <div style="display:grid;gap:10px">
+    <div style="display:flex;justify-content:space-between;gap:12px;padding:14px;border-radius:14px;background:#fff8e1"><span><strong>1º Robegilson</strong> 🏆</span><span style="text-align:right"><strong>245.488,15</strong><br>98,20% da meta</span></div>
+    <div style="display:flex;justify-content:space-between;gap:12px;padding:14px;border-radius:14px;background:#f4f7fb"><span><strong>2º Laiane</strong></span><span style="text-align:right"><strong>209.378,08</strong><br>83,75% da meta</span></div>
+    <div style="display:flex;justify-content:space-between;gap:12px;padding:14px;border-radius:14px;background:#f4f7fb"><span><strong>3º Jaime</strong></span><span style="text-align:right"><strong>207.037,09</strong><br>82,81% da meta</span></div>
+    <div style="display:flex;justify-content:space-between;gap:12px;padding:14px;border-radius:14px;background:#f4f7fb"><span><strong>4º Elisiane</strong></span><span style="text-align:right"><strong>205.248,27</strong><br>82,10% da meta</span></div>
+    <div style="display:flex;justify-content:space-between;gap:12px;padding:14px;border-radius:14px;background:#f4f7fb"><span><strong>5º Mayra</strong></span><span style="text-align:right"><strong>190.346,84</strong><br>76,14% da meta</span></div>
+   </div>
+  </section>
+
+  <section style="background:#fff;border-radius:20px;padding:20px;margin-top:18px;box-shadow:0 8px 24px rgba(20,33,61,.08)">
+   <h3 style="margin:0;font-size:1.35rem">🛡️ Garantia</h3>
+   <p style="margin:8px 0 16px"><strong>Loja: R$ 47.467,60</strong> · 4,49% da venda · 47,47% da Meta GA de R$ 100.000,00 · faltaram R$ 52.532,40</p>
+   <div style="display:grid;gap:10px">
+    <div style="display:flex;justify-content:space-between;gap:12px;padding:14px;border-radius:14px;background:#fff8e1"><span><strong>Mayra</strong> 🏆 melhor garantia</span><span style="text-align:right"><strong>10.836,75</strong><br>5,69% serviços</span></div>
+    <div style="display:flex;justify-content:space-between;gap:12px;padding:14px;border-radius:14px;background:#f4f7fb"><span><strong>Laiane</strong></span><span style="text-align:right"><strong>11.881,75</strong><br>5,67% serviços</span></div>
+    <div style="display:flex;justify-content:space-between;gap:12px;padding:14px;border-radius:14px;background:#f4f7fb"><span><strong>Jaime</strong></span><span style="text-align:right"><strong>9.576,28</strong><br>4,63% serviços</span></div>
+    <div style="display:flex;justify-content:space-between;gap:12px;padding:14px;border-radius:14px;background:#f4f7fb"><span><strong>Elisiane</strong></span><span style="text-align:right"><strong>7.649,88</strong><br>3,73% serviços</span></div>
+    <div style="display:flex;justify-content:space-between;gap:12px;padding:14px;border-radius:14px;background:#f4f7fb"><span><strong>Robegilson</strong></span><span style="text-align:right"><strong>7.522,94</strong><br>3,06% serviços</span></div>
+   </div>
+  </section>
+  <p style="color:#5b6b82;margin-top:16px">Fontes: VCL EXTRACAO venda líquida 01–31/12/2026 e CredNosso Vlr serviço.</p>
  </div>
 </div>
 <script>(function(){var b=document.getElementById('bannerDezembro'),m=document.getElementById('modalDezembro');b.addEventListener('click',function(){m.style.display='block';});document.getElementById('fecharDezembro').addEventListener('click',function(){m.style.display='none';});m.addEventListener('click',function(e){if(e.target===m)m.style.display='none';});})();</script>
 
   
   <details class="nota-atualizacao" aria-label="Nota de atualização">
-    <summary><span>📝 Nota de atualização — janeiro/2027 (02/01/2027) <span class="seta">▾</span></span><span class="versao">Versão 3.2</span></summary>
+    <summary><span>📝 Nota de atualização — janeiro/2027 (02/01/2027) <span class="seta">▾</span></span><span class="versao">Versão 3.3</span></summary>
     <div class="nota-corpo">
     <p><strong>Janeiro começou:</strong> painel zerado e separado de dezembro. As metas novas de janeiro ainda serão informadas pelo gerente. O resultado completo de dezembro está no banner dourado acima.</p>
     </div>
@@ -783,7 +796,7 @@
     </div>
   </section>
 </main>
-<footer>Desenvolvido por <strong>Leilson Frazão Silva</strong> — Gerente de Vendas · Painel versão 3.2 · janeiro/2027 · 02/01/2027</footer>
+<footer>Desenvolvido por <strong>Leilson Frazão Silva</strong> — Gerente de Vendas · Painel versão 3.3 · janeiro/2027 · 02/01/2027</footer>
 <script>
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
